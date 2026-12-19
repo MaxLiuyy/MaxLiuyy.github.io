@@ -204,10 +204,8 @@ $(document).ready(function () {
     }
   }
 
-  // Blog languages: a post written in both Chinese and English has one version per language.
-  // Blog lists show each such post in the reader's language: the one picked with the 中文 / EN
-  // switch, or the browser's language until they pick one. A post without that language shows
-  // its original. Picking a language on a post page is remembered the same way.
+  // Blog lists default to English. Remember language choices from both lists and posts.
+  // If a translation is missing, show the original.
   const LANG_KEY = "blog-lang";
   const chosenLang = () => {
     try {
@@ -243,7 +241,7 @@ $(document).ready(function () {
     link.addEventListener("click", () => chooseLang(link.dataset.langChoice));
   });
   if (document.querySelector(".blog-entry[data-translations], .lang-switch")) {
-    showLang(chosenLang() || (/^zh\b/i.test(navigator.language) ? "zh" : "en"));
+    showLang(chosenLang() || "en");
   }
 
   // SCSS SETTINGS - These should be the same as the settings in the relevant files
